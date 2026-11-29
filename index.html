@@ -317,18 +317,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <span class="eyebrow">Lista de espera</span>
       <h2>Seja dos primeiros a receber</h2>
       <p class="lead">Estamos montando as primeiras unidades. Quem entra na lista agora garante o preço de lançamento e um mês grátis.</p>
-      <p style="color:var(--muted)">Não cobramos nada agora. Vamos chamar você no WhatsApp quando abrir a venda na sua cidade.</p>
+      <p style="color:var(--muted)">Não cobramos nada agora. Vamos avisar você por e-mail quando abrir a venda.</p>
     </div>
 
     <form id="form" novalidate>
       <div id="form-body" style="display:grid;gap:16px">
         <div class="row">
           <div class="field"><label for="f-name">Seu nome</label><input type="text" id="f-name" name="nome" autocomplete="name" required></div>
-          <div class="field"><label for="f-phone">WhatsApp</label><input type="tel" id="f-phone" name="whatsapp" autocomplete="tel" placeholder="(11) 91234-5678" required></div>
+          <div class="field"><label for="f-email">E-mail</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="voce@email.com" required></div>
         </div>
         <div class="row">
-          <div class="field"><label for="f-email">E-mail (opcional)</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
-          <div class="field"><label for="f-city">Cidade</label><input type="text" id="f-city" name="cidade" autocomplete="address-level2"></div>
+          <div class="field"><label for="f-phone">WhatsApp (opcional)</label><input type="tel" id="f-phone" name="whatsapp" autocomplete="tel" placeholder="(11) 91234-5678"></div>
+          <div class="field"><label for="f-city">Cidade (opcional)</label><input type="text" id="f-city" name="cidade" autocomplete="address-level2"></div>
         </div>
         <fieldset>
           <legend>Para quem seria?</legend>
@@ -352,13 +352,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <option value="caro_demais">Caro demais para mim</option>
             </select></div>
         </div>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>Aceito receber contato da FallGuard pelo WhatsApp sobre o lançamento. Meus dados não serão compartilhados (LGPD).</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>Aceito receber contato da FallGuard por e-mail (e WhatsApp, se informei) sobre o lançamento. Meus dados não serão compartilhados (LGPD).</span></label>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" type="submit" id="f-submit">Entrar na lista de espera</button>
       </div>
       <div class="done" id="done" hidden>
         <b>Pronto, você está na lista.</b>
-        <p style="color:var(--muted)">Vamos chamar você no WhatsApp quando abrir a venda na sua cidade.</p>
+        <p style="color:var(--muted)">Vamos avisar você por e-mail quando abrir a venda.</p>
         <p class="hw" id="done-note"></p>
       </div>
     </form>
@@ -451,11 +451,13 @@ form.addEventListener("submit", async e => {
   const nome = (fd.get("nome") || "").trim();
   const phoneDigits = (fd.get("whatsapp") || "").replace(/\D/g, "");
   if (!nome) { err.textContent = "Escreva seu nome."; document.getElementById("f-name").focus(); return; }
-  if (phoneDigits.length < 10 || phoneDigits.length > 13) { err.textContent = "Confira o WhatsApp com DDD, por exemplo (11) 91234-5678."; document.getElementById("f-phone").focus(); return; }
+  const email = (fd.get("email") || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Confira seu e-mail, por exemplo voce@email.com."; document.getElementById("f-email").focus(); return; }
+  if (phoneDigits && (phoneDigits.length < 10 || phoneDigits.length > 13)) { err.textContent = "Confira o WhatsApp com DDD, por exemplo (11) 91234-5678."; document.getElementById("f-phone").focus(); return; }
   if (!document.getElementById("f-consent").checked) { err.textContent = "Marque a autorização de contato para entrar na lista."; return; }
 
   const payload = {
-    nome, whatsapp: phoneDigits, email: (fd.get("email") || "").trim(), cidade: (fd.get("cidade") || "").trim(),
+    nome, email, whatsapp: phoneDigits, cidade: (fd.get("cidade") || "").trim(),
     para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), plano: variant === "room" ? "por_comodo_49_19" : "casa_99", preco_percebido: fd.get("preco_percebido") || "",
     variante_preco: variant, cliques: clicks.join(","), ...utm, enviado_em: new Date().toISOString()
   };
