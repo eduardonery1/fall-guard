@@ -168,7 +168,8 @@ summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin-top: 10px; }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.85rem; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .wrap { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+footer .sel { user-select: all; color: var(--ink); }
 
 @media (max-width: 860px) {
   .hero, .privacy, .signup { grid-template-columns: 1fr; }
@@ -354,7 +355,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <option value="caro_demais">Caro demais para mim</option>
             </select></div>
         </div>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>Aceito receber contato da FallGuard por e-mail (e WhatsApp, se informei) sobre o lançamento. Meus dados não serão compartilhados (LGPD).</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>Aceito receber contato da FallGuard por e-mail (e WhatsApp, se informei) sobre o lançamento. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Posso pedir a exclusão dos meus dados a qualquer momento.</span></label>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" type="submit" id="f-submit">Entrar na lista de espera</button>
       </div>
@@ -381,7 +382,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </section>
 </main>
 
-<footer><div class="wrap"><span>FallGuard · Brasil</span><span>Pré-lançamento. Preços sujeitos a confirmação.</span></div></footer>
+<footer><div class="wrap"><span>FallGuard · Brasil · Responsável: Eduardo Nery</span><span>Contato: <span class="sel">contato@nerysoftware.com</span></span><a href="privacidade.html">Política de Privacidade</a><span>Pré-lançamento. Preços sujeitos a confirmação.</span></div></footer>
 
 <script>
 // ---- Configuration ---------------------------------------------------------
