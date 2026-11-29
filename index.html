@@ -1,12 +1,4 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
-<title>FallGuard Brasil</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>FallGuard Brasil</title>
 <meta name="description" content="Detecção de quedas que avisa a família na hora. Sem pulseira, e o vídeo nunca sai da casa.">
 <link rel="canonical" href="https://fallguard.nerysoftware.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -24,6 +16,24 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FallGuard: detecção de quedas que avisa a família na hora">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-BR" href="https://fallguard.nerysoftware.com/">
+<link rel="alternate" hreflang="en" href="https://fallguard.nerysoftware.com/en/">
+<script>
+// Country from the visitor's IP (api.country.is). Outside Portuguese-speaking countries, go to the English page.
+// ?lang=pt keeps this page (used by the language link). If the lookup fails, stay here.
+window.fgCountry = (function () {
+  var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 1500);
+  return fetch("https://api.country.is/", { signal: ctl.signal })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { clearTimeout(t); return String(d.country || "").toUpperCase(); })
+    .catch(function () { return ""; });
+})();
+(function () {
+  if (new URLSearchParams(location.search).get("lang") === "pt") return;
+  var PT = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
+  window.fgCountry.then(function (c) { if (c && PT.indexOf(c) === -1) location.replace("en/" + location.search + location.hash); });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -75,6 +85,9 @@ a { color: var(--brand); }
 .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .btn.ghost { background: transparent; color: var(--brand); }
 .btn.small { padding: 9px 16px; font-size: 0.92rem; }
+.top nav { display: flex; align-items: center; gap: 16px; }
+.lang { font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.other { margin-top: 4px; }
 
 /* hero */
 .hero { padding-block: 40px 72px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
@@ -208,7 +221,7 @@ footer .sel { user-select: all; color: var(--ink); }
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--brand)" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2z"/><path fill="var(--bg)" d="M14.2 21.5 9 16.3l2-2 3.2 3.2 6.8-6.8 2 2z"/></svg>
     FallGuard
   </div>
-  <a class="btn small" href="#lista">Entrar na lista</a>
+  <nav><a class="lang" href="en/?lang=en" hreflang="en" lang="en">English</a><a class="btn small" href="#lista">Entrar na lista</a></nav>
 </header>
 
 <main>
@@ -354,6 +367,31 @@ footer .sel { user-select: all; color: var(--ink); }
             <label><input type="radio" name="para_quem" value="crianca" id="pq-5"><span>Criança pequena</span></label>
           </div>
         </fieldset>
+        <fieldset>
+          <legend>A pessoa já usou pulseira, colar ou relógio com alerta de queda?</legend>
+          <div class="chips">
+            <label><input type="radio" name="wearable_uso" value="nunca"><span>Nunca usou</span></label>
+            <label><input type="radio" name="wearable_uso" value="usa"><span>Usa hoje</span></label>
+            <label><input type="radio" name="wearable_uso" value="parou"><span>Usou e parou</span></label>
+            <label><input type="radio" name="wearable_uso" value="nao_sei"><span>Não sei</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="why-stop" hidden>
+          <legend>Por que parou? Marque quantas quiser.</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="wearable_motivo" value="esquecia_ou_nao_queria"><span>Esquecia ou não queria usar</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="tirava_banho_dormir"><span>Tirava no banho ou para dormir</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="bateria"><span>Bateria acabava, esquecia de carregar</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="alarme_falso"><span>Muitos alarmes falsos</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="nao_detectou"><span>Não detectou uma queda</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="nao_apertou_botao"><span>Caiu e não apertou o botão</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="vergonha"><span>Vergonha, parecia coisa de doente</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="desconfortavel"><span>Desconfortável</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="caro"><span>Caro demais ou mensalidade alta</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="outro" id="why-other-cb"><span>Outro motivo</span></label>
+          </div>
+          <input type="text" id="why-other" name="wearable_outro" maxlength="200" placeholder="Qual foi o motivo?" aria-label="Outro motivo" class="other" hidden>
+        </fieldset>
         <div class="row">
           <div class="field"><label for="f-rooms">Quantas câmeras?</label>
             <select id="f-rooms" name="comodos"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5+">5 ou mais</option><option value="nao_sei">Não sei ainda</option></select></div>
@@ -451,6 +489,17 @@ document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click"
   setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 500);
 }));
 
+// ---- Wearable question: reasons only when they stopped --------------------------
+const whyStop = document.getElementById("why-stop");
+const whyOther = document.getElementById("why-other");
+document.querySelectorAll('input[name="wearable_uso"]').forEach(r => r.addEventListener("change", () => {
+  whyStop.hidden = r.value !== "parou" || !r.checked;
+}));
+document.getElementById("why-other-cb").addEventListener("change", e => {
+  whyOther.hidden = !e.target.checked;
+  if (e.target.checked) whyOther.focus();
+});
+
 // ---- Form -------------------------------------------------------------------
 const form = document.getElementById("form");
 const err = document.getElementById("err");
@@ -469,6 +518,10 @@ form.addEventListener("submit", async e => {
   const payload = {
     nome, email, whatsapp: phoneDigits, cidade: (fd.get("cidade") || "").trim(),
     para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), opcao: fd.get("opcao") || "", cameras_calculadora: cams, kit_12x: Math.ceil((1390 + 200 * cams) * 1.11 / 12), sem_entrada_mes: 129 + 20 * (cams - 1), preco_percebido: fd.get("preco_percebido") || "",
+    wearable_uso: fd.get("wearable_uso") || "",
+    wearable_motivos: fd.get("wearable_uso") === "parou" ? fd.getAll("wearable_motivo").join(",") : "",
+    wearable_outro: fd.get("wearable_uso") === "parou" && document.getElementById("why-other-cb").checked ? (fd.get("wearable_outro") || "").trim() : "",
+    pagina: "br", moeda: "BRL", pais_ip: await window.fgCountry,
     variante_preco: variant, cliques: clicks.join(","), ...utm, enviado_em: new Date().toISOString()
   };
   const btn = document.getElementById("f-submit");
@@ -492,6 +545,4 @@ form.addEventListener("submit", async e => {
   }
 });
 </script>
-
-</body>
-</html>
+</body></html>

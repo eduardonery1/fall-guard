@@ -1,0 +1,531 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>FallGuard: fall alerts for your family</title>
+<meta name="description" content="Fall detection that alerts your family right away. Nothing to wear, and video never leaves the home.">
+<link rel="canonical" href="https://fallguard.nerysoftware.com/en/">
+<link rel="alternate" hreflang="en" href="https://fallguard.nerysoftware.com/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://fallguard.nerysoftware.com/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0f5c55">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FallGuard">
+<meta property="og:url" content="https://fallguard.nerysoftware.com/en/">
+<meta property="og:title" content="FallGuard: fall detection that alerts your family right away">
+<meta property="og:description" content="Cameras and a small hub in the home notice a fall and call your family until someone answers. Nothing to wear, and video never leaves the home.">
+<meta property="og:image" content="https://fallguard.nerysoftware.com/og-image-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FallGuard: fall detection that alerts your family right away">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Country from the visitor's IP (api.country.is). Visitors from Brazil go to the Portuguese page.
+// ?lang=en keeps this page (used by the language link). If the lookup fails, stay here.
+window.fgCountry = (function () {
+  var ctl = new AbortController(); var t = setTimeout(function () { ctl.abort(); }, 1500);
+  return fetch("https://api.country.is/", { signal: ctl.signal })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { clearTimeout(t); return String(d.country || "").toUpperCase(); })
+    .catch(function () { return ""; });
+})();
+(function () {
+  if (new URLSearchParams(location.search).get("lang") === "en") return;
+  var PT = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
+  window.fgCountry.then(function (c) { if (PT.indexOf(c) !== -1) location.replace("../" + location.search + location.hash); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column, a phone-alert hero, pricing as the centerpiece band, sign-up form last. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --ink: #102624;
+  --muted: #4d625f;
+  --line: #d6e0dc;
+  --brand: #0f5c55;
+  --brand-ink: #ffffff;
+  --alert: #d9472b;
+  --band: #e4ede9;
+  --ok: #1d7a4c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1716; --surface: #142321; --ink: #e6efec; --muted: #9bb0ab;
+  --line: #263b38; --brand: #4fb8a9; --brand-ink: #06201d; --alert: #ff7a5c; --band: #112321; --ok: #5fd39a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --ink: #e6efec; --muted: #9bb0ab;
+  --line: #263b38; --brand: #4fb8a9; --brand-ink: #06201d; --alert: #ff7a5c; --band: #112321; --ok: #5fd39a;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+section { padding-block: 72px; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar */
+.top { padding-block: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+.logo svg { width: 26px; height: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem var(--body); padding: 14px 22px; border-radius: 10px; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink); cursor: pointer; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn.small { padding: 9px 16px; font-size: 0.92rem; }
+.top nav { display: flex; align-items: center; gap: 16px; }
+.lang { font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.other { margin-top: 4px; }
+
+/* hero */
+.hero { padding-block: 40px 72px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero > div { min-width: 0; display: grid; gap: 22px; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.93rem; }
+.trust span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+
+.phone { justify-self: center; width: min(300px, 100%); background: var(--ink); border-radius: 38px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(16,38,36,.55); }
+.screen { background: linear-gradient(170deg, #1d3a37, #0b1a19); border-radius: 28px; padding: 22px 14px 28px; min-height: 440px; display: flex; flex-direction: column; gap: 10px; color: #e9f2ef; }
+.clock { text-align: center; font-family: var(--display); font-size: 3rem; font-weight: 500; letter-spacing: -0.02em; }
+.date { text-align: center; font-size: 0.82rem; opacity: .7; margin-top: -8px; margin-bottom: 14px; }
+.notif { background: rgba(255,255,255,.12); backdrop-filter: blur(6px); border-radius: 16px; padding: 12px 14px; font-size: 0.85rem; line-height: 1.4; }
+.notif .h { display: flex; justify-content: space-between; font-size: 0.72rem; opacity: .75; margin-bottom: 4px; }
+.notif b { display: block; font-size: 0.92rem; }
+.notif.urgent { background: rgba(217,71,43,.9); color: #fff; animation: pop .6s ease-out both; }
+.notif.call { animation: pop .6s ease-out .9s both; }
+@keyframes pop { from { transform: translateY(8px) scale(.97); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .notif.urgent, .notif.call { animation: none; } .btn { transition: none; } }
+
+/* facts strip */
+.facts { background: var(--band); }
+.facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-block: 40px; }
+.fact b { font-family: var(--display); font-size: 2.2rem; display: block; color: var(--brand); line-height: 1.1; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+.fact small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 4px; opacity: .8; }
+
+/* how it works */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; counter-reset: s; }
+.step { border-top: 3px solid var(--brand); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.step .n { font-family: var(--mono); font-size: 0.8rem; color: var(--brand); }
+.step p { color: var(--muted); font-size: 0.97rem; }
+.step .t { font-family: var(--mono); font-size: 0.8rem; color: var(--alert); }
+
+/* privacy */
+.privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.privacy > div { min-width: 0; display: grid; gap: 18px; }
+.plist { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.plist li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.plist li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); margin-top: 3px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L6.6 12l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L6.6 12l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.plist b { display: block; }
+.plist span { color: var(--muted); font-size: 0.96rem; }
+.privacy-badge { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 2px solid var(--brand); border-radius: 14px; padding: 14px 16px; max-width: 34em; }
+.privacy-badge svg { width: 32px; height: 32px; color: var(--brand); }
+.privacy-badge b { display: block; font-size: 1.05rem; }
+.privacy-badge span { color: var(--muted); font-size: 0.95rem; }
+.leaves { display: grid; gap: 14px; }
+.leaves-col { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: grid; gap: 10px; }
+.leaves-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.leaves-col li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 600; background: var(--band); }
+.leaves-col.never { border: 2px solid var(--brand); }
+.leaves-col .msg { font-family: var(--mono); font-size: 0.95rem; background: var(--band); border-radius: 10px; padding: 12px 14px; }
+
+/* pricing */
+.pricing { background: var(--band); }
+.pricing .wrap { display: grid; gap: 32px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+.plan.featured { border: 2px solid var(--brand); }
+.plan .tag { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
+.price { font-family: var(--display); font-size: 2.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-size: 1rem; font-weight: 500; color: var(--muted); }
+.extra { color: var(--muted); font-size: 0.95rem; }
+.plan ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.97rem; }
+.calc-top { background: var(--surface); border: 1px solid var(--line); justify-self: center; justify-content: center; width: min(560px, 100%); }
+.plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; width: 100%; justify-self: center; }
+.plan .cash { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; margin-top: -6px; }
+.plan .cash b { color: var(--ink); }
+.price small:first-child { font-size: 1.1rem; }
+.plans.one { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.pricing .wrap > div:first-child { justify-items: center; text-align: center; }
+.pricing .lead { margin-inline: auto; }
+.pricing .hw { text-align: center; }
+.calc { background: var(--band); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.calc label { font-weight: 600; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stepper button { width: 42px; height: 42px; font-size: 1.3rem; border: 0; background: var(--band); color: var(--ink); cursor: pointer; }
+.stepper output { min-width: 48px; text-align: center; font-family: var(--mono); font-size: 1.1rem; }
+.calc .tot { font-variant-numeric: tabular-nums; color: var(--muted); }
+.calc .tot b { color: var(--ink); font-size: 1.1rem; }
+.hw { color: var(--muted); font-size: 0.93rem; }
+
+/* form */
+.signup { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+.signup > div { min-width: 0; display: grid; gap: 16px; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, fieldset legend { font-weight: 600; font-size: 0.93rem; }
+input[type=text], input[type=tel], input[type=email], select { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 0.93rem; background: var(--bg); }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips input:checked + span { color: var(--brand); font-weight: 700; }
+.chips label:has(input:checked) { border-color: var(--brand); }
+.chips label:has(input:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand); }
+.err { color: var(--alert); font-size: 0.88rem; min-height: 1.2em; }
+.done { text-align: center; display: grid; gap: 12px; padding: 24px 8px; }
+.done b { font-family: var(--display); font-size: 1.6rem; }
+
+/* faq */
+.faq { display: grid; gap: 10px; max-width: 760px; margin-top: 28px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin-top: 10px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+footer .sel { user-select: all; color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero, .privacy, .signup { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .plans, .plans.two { grid-template-columns: 1fr; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 560px) {
+  .facts .wrap, .steps, .row { grid-template-columns: 1fr; }
+  .top .btn { display: none; }
+  .screen { min-height: 380px; }
+}
+</style>
+<header class="wrap top">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--brand)" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2z"/><path fill="var(--bg)" d="M14.2 21.5 9 16.3l2-2 3.2 3.2 6.8-6.8 2 2z"/></svg>
+    FallGuard
+  </div>
+  <nav><a class="lang" href="../?lang=pt" hreflang="pt-BR" lang="pt-BR">Português</a><a class="btn small" href="#waitlist">Join the waitlist</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">For families with a parent living alone</span>
+      <h1>Fall detection that alerts your family right away.</h1>
+      <p class="lead">Small cameras in each room and a hub in the home notice a fall and call your family until someone answers. No pendant, no bracelet, nothing to wear.</p>
+      <div class="privacy-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4zm0 6a3 3 0 0 1 3 3v1h1v6H8v-6h1v-1a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v1h2v-1a1 1 0 0 0-1-1z"/></svg>
+        <div><b>100% private: video never leaves the home.</b><span>The cameras have no internet access. Nothing goes to the cloud, to the family or to us. Only the fall alert leaves the house.</span></div>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#waitlist">Notify me at launch</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <div class="trust"><span>Nothing to wear</span><span>No video online</span><span>Alerts by text and phone call</span></div>
+    </div>
+    <div class="phone" aria-label="Example alert on an adult child's phone">
+      <div class="screen">
+        <div class="clock">7:42</div>
+        <div class="date">Tuesday, March 3</div>
+        <div class="notif urgent">
+          <div class="h"><span>FALLGUARD</span><span>now</span></div>
+          <b>Fall detected · Mom's bedroom</b>
+          She has been on the floor for 10 seconds. Calling you.
+        </div>
+        <div class="notif call">
+          <div class="h"><span>PHONE CALL</span><span>now</span></div>
+          <b>FallGuard call</b>
+          If you don't answer, we'll call Mark.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>1 in 4</b><span>adults 65 and older report a fall each year.</span><small>Source: CDC</small></div>
+      <div class="fact"><b>Hours on the floor</b><span>is what happens when nobody is around to see the fall.</span></div>
+      <div class="fact"><b>Nobody wears</b><span>a pendant in the shower or at night, right when falls happen most.</span></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="how">
+    <span class="eyebrow">How it works</span>
+    <h2>From the fall to your phone ringing</h2>
+    <div class="steps">
+      <div class="step"><span class="n">Step 1</span><h3>The hub watches posture</h3><p>The FallGuard hub, inside the home, analyzes the camera images and recognizes whether the person is standing, sitting or lying on the floor.</p></div>
+      <div class="step"><span class="n">Step 2</span><h3>It notices the fall</h3><p>If they go from standing to the floor suddenly and stay there, the alert goes off. Beds and couches are ignored.</p><span class="t">≈ 10 seconds</span></div>
+      <div class="step"><span class="n">Step 3</span><h3>The whole family is alerted</h3><p>Everyone gets a text, and the system calls each person in the order you choose.</p></div>
+      <div class="step"><span class="n">Step 4</span><h3>Calls continue until someone answers</h3><p>If the 1st person doesn't answer, it calls the 2nd, then the 3rd. Voicemail doesn't count as an answer. If nobody picks up, it starts the list again. If they get up on their own, everyone gets a text saying they're OK.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap privacy" id="privacy">
+    <div>
+      <span class="eyebrow">Privacy</span>
+      <h2>Video never leaves the home. Not anywhere.</h2>
+      <p class="lead">We know a camera inside the home feels intrusive. That's why all analysis happens on the FallGuard hub, inside the home. The cameras sit on the hub's own Wi-Fi network with no internet access, and video is never sent to the cloud, to the family or to us.</p>
+      <ul class="plist">
+        <li><div><b>Nobody sees the images</b><span>Not the family, not FallGuard. There is no live view and no remote camera access.</span></div></li>
+        <li><div><b>Works even in the bathroom</b><span>Since no image ever leaves the device, you can cover the room where falls happen most.</span></div></li>
+        <li><div><b>They stay in control</b><span>The person living there agrees to the installation and can switch any camera off whenever they want.</span></div></li>
+      </ul>
+    </div>
+    <div class="leaves">
+      <div class="leaves-col never">
+        <span class="eyebrow">Stays in the home</span>
+        <ul><li>Video</li><li>Photos</li><li>Audio</li><li>Face and body images</li></ul>
+      </div>
+      <div class="leaves-col out">
+        <span class="eyebrow">Leaves the home</span>
+        <p class="msg">“Fall detected in the bedroom at 7:42 AM.”</p>
+        <span class="hw">Just a text message, by SMS and phone call.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div style="display:grid;gap:12px">
+        <span class="eyebrow">Launch pricing</span>
+        <h2>Choose how you'd like to pay</h2>
+        <p class="lead">Buy the kit and pay a low monthly fee, or start with nothing upfront and borrow the equipment.</p>
+      </div>
+
+      <div class="calc calc-top">
+        <label for="cams-out">How many cameras?</label>
+        <div class="stepper"><button type="button" id="cams-minus" aria-label="One fewer camera">−</button><output id="cams-out">2</output><button type="button" id="cams-plus" aria-label="One more camera">+</button></div>
+        <span class="tot">One per room. The hub handles up to 4.</span>
+      </div>
+
+      <div class="plans two">
+        <div class="plan featured">
+          <span class="tag">Buy the kit</span>
+          <h3>Hub + <span class="cams-n">2</span> <span class="cams-w">cameras</span>, yours to keep</h3>
+          <div class="price"><span id="kit-total">$299</span><small> one-time</small></div>
+          <p class="extra">Then <b>$19/month</b> for the service.</p>
+          <ul><li>You own the equipment</li><li>Text and phone alerts until someone answers</li><li>Up to 5 family contacts</li><li>Video never leaves the home</li><li>Cancel the monthly service anytime</li></ul>
+          <button class="btn" type="button" data-plan="kit">I want to buy the kit</button>
+        </div>
+        <div class="plan">
+          <span class="tag">Nothing upfront</span>
+          <h3>Hub + <span class="cams-n">2</span> <span class="cams-w">cameras</span>, on loan</h3>
+          <div class="price"><span id="loan-total">$49</span><small>/month</small></div>
+          <p class="cash">$0 upfront. 12-month plan.</p>
+          <p class="extra">Equipment and service in one monthly price.</p>
+          <ul><li>Equipment on loan, return it when you cancel</li><li>Text and phone alerts until someone answers</li><li>Up to 5 family contacts</li><li>Video never leaves the home</li><li>Free replacement if anything breaks</li></ul>
+          <button class="btn ghost" type="button" data-plan="loan">I want nothing upfront</button>
+        </div>
+      </div>
+      <p class="hw">Everything arrives set up. Kit: $199 hub + $50 per camera. Nothing upfront: $39/month with 1 camera + $10/month per extra camera.</p>
+    </div>
+  </section>
+
+  <section class="wrap signup" id="waitlist">
+    <div>
+      <span class="eyebrow">Waitlist</span>
+      <h2>Be among the first to get one</h2>
+      <p class="lead">We're building the first units now. Join the list to lock in launch pricing and get your first month free.</p>
+      <p style="color:var(--muted)">No charge now. We'll email you when sales open.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div id="form-body" style="display:grid;gap:16px">
+        <div class="row">
+          <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="nome" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@email.com" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-city">City and state (optional)</label><input type="text" id="f-city" name="cidade" autocomplete="address-level2" placeholder="Austin, TX"></div>
+        </div>
+        <fieldset>
+          <legend>Who is it for?</legend>
+          <div class="chips">
+            <label><input type="radio" name="para_quem" value="mae_pai"><span>My mom or dad</span></label>
+            <label><input type="radio" name="para_quem" value="avos"><span>My grandparents</span></label>
+            <label><input type="radio" name="para_quem" value="eu"><span>Myself</span></label>
+            <label><input type="radio" name="para_quem" value="clinica"><span>Senior living or care facility</span></label>
+            <label><input type="radio" name="para_quem" value="crianca"><span>A young child</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Have they ever used a fall-detection pendant, bracelet or watch?</legend>
+          <div class="chips">
+            <label><input type="radio" name="wearable_uso" value="nunca"><span>Never</span></label>
+            <label><input type="radio" name="wearable_uso" value="usa"><span>Using one now</span></label>
+            <label><input type="radio" name="wearable_uso" value="parou"><span>Used one and stopped</span></label>
+            <label><input type="radio" name="wearable_uso" value="nao_sei"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="why-stop" hidden>
+          <legend>Why did they stop? Pick all that apply.</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="wearable_motivo" value="esquecia_ou_nao_queria"><span>Forgot or didn't want to wear it</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="tirava_banho_dormir"><span>Took it off to shower or sleep</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="bateria"><span>Battery died, forgot to charge</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="alarme_falso"><span>Too many false alarms</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="nao_detectou"><span>It missed a fall</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="nao_apertou_botao"><span>Fell and didn't press the button</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="vergonha"><span>Felt embarrassing, made them look frail</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="desconfortavel"><span>Uncomfortable</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="caro"><span>Too expensive or monthly fee too high</span></label>
+            <label><input type="checkbox" name="wearable_motivo" value="outro" id="why-other-cb"><span>Something else</span></label>
+          </div>
+          <input type="text" id="why-other" name="wearable_outro" maxlength="200" placeholder="What was the reason?" aria-label="Other reason" class="other" hidden>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="f-rooms">How many cameras?</label>
+            <select id="f-rooms" name="comodos"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5+">5 or more</option><option value="nao_sei">Not sure yet</option></select></div>
+          <div class="field"><label for="f-option">Which option do you prefer?</label>
+            <select id="f-option" name="opcao"><option value="kit">Buy the kit</option><option value="sem_entrada">Nothing upfront, equipment on loan</option><option value="nao_sei" selected>Not sure yet</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-price">What do you think of the price?</label>
+            <select id="f-price" name="preco_percebido">
+              <option value="">Choose one</option>
+              <option value="barato">Cheap</option>
+              <option value="justo">Fair</option>
+              <option value="um_pouco_caro">A bit expensive</option>
+              <option value="caro_demais">Too expensive for me</option>
+            </select></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>I agree to receive emails from FallGuard about the launch. I've read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I can ask for my data to be deleted at any time.</span></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit" id="f-submit">Join the waitlist</button>
+      </div>
+      <div class="done" id="done" hidden>
+        <b>Done, you're on the list.</b>
+        <p style="color:var(--muted)">We'll email you when sales open.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap" id="faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>What families ask</h2>
+    <div class="faq">
+      <details><summary>Can anyone see the camera images?</summary><p>No. Video is analyzed by the hub inside the home, and the cameras have no internet access. Neither the family nor FallGuard can see anything. Only the alert message leaves the home.</p></details>
+      <details><summary>Can it go in the bathroom?</summary><p>Yes. That's where falls happen most. Since video never leaves the device, nobody sees images of the bathroom. Only the alert gets out.</p></details>
+      <details><summary>What if they just lie down on the couch or bed?</summary><p>During setup you mark the bed and the couch. Lying there never triggers an alert.</p></details>
+      <details><summary>Does it need internet?</summary><p>It needs Wi-Fi to send the alert. Detection runs on the hub even if the internet is spotty.</p></details>
+      <details><summary>Who gets the alert?</summary><p>Up to 5 family members. Everyone gets a text, and the system calls each person in the order you set until someone answers.</p></details>
+      <details><summary>Is there a contract?</summary><p>If you buy the kit, no: cancel the monthly service anytime and the equipment is yours. With nothing upfront, the equipment is on loan and the plan is 12 months. After that, cancel anytime and send the equipment back.</p></details>
+      <details><summary>What's in the kit?</summary><p>A FallGuard hub and the Wi-Fi cameras you choose, 1 to 4. The hub plugs into your router and creates its own network for the cameras. Everything arrives set up.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FallGuard · Run by Eduardo Nery</span><span>Contact: <span class="sel">contato@nerysoftware.com</span></span><a href="privacy.html">Privacy Policy</a><span>Pre-launch. Prices may change.</span></div></footer>
+
+<script>
+const WEB3FORMS_KEY = "7b8a2094-3bab-4057-8e69-77118ef9ebd4";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const variant = "lado_a_lado_usd";
+
+// Campaign tags (utm_*) from the URL.
+const utm = {};
+try { new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith("utm_")) utm[k] = v.slice(0, 100); }); } catch (e) {}
+
+// Which plan buttons were clicked, sent with the sign-up.
+const clicks = [];
+function track(name, data) {
+  clicks.push(name);
+  try { if (window.fbq) fbq("trackCustom", name, data); } catch (e) {}
+  try { if (window.gtag) gtag("event", name, data); } catch (e) {}
+}
+track("view_pricing_variant", { variant });
+
+// ---- Camera calculator --------------------------------------------------------
+// Kit: $199 hub + $50 per camera, then $19/month. Loan: $39/month + $10 per extra camera.
+let cams = 2;
+const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+const kitPrice = () => 199 + 50 * cams;
+const loanPrice = () => 39 + 10 * (cams - 1);
+function renderCams() {
+  document.getElementById("cams-out").textContent = cams;
+  document.querySelectorAll(".cams-n").forEach(el => { el.textContent = cams; });
+  document.querySelectorAll(".cams-w").forEach(el => { el.textContent = cams === 1 ? "camera" : "cameras"; });
+  document.getElementById("kit-total").textContent = usd(kitPrice());
+  document.getElementById("loan-total").textContent = usd(loanPrice());
+}
+document.getElementById("cams-minus").addEventListener("click", () => { cams = Math.max(1, cams - 1); renderCams(); });
+document.getElementById("cams-plus").addEventListener("click", () => { cams = Math.min(4, cams + 1); renderCams(); });
+renderCams();
+
+// ---- Plan buttons -> form ---------------------------------------------------
+document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("f-rooms").value = String(cams);
+  document.getElementById("f-option").value = b.dataset.plan === "kit" ? "kit" : "sem_entrada";
+  track("click_plan", { plan: b.dataset.plan, variant });
+  document.getElementById("waitlist").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 500);
+}));
+
+// ---- Wearable question: reasons only when they stopped --------------------------
+const whyStop = document.getElementById("why-stop");
+const whyOther = document.getElementById("why-other");
+document.querySelectorAll('input[name="wearable_uso"]').forEach(r => r.addEventListener("change", () => {
+  whyStop.hidden = r.value !== "parou" || !r.checked;
+}));
+document.getElementById("why-other-cb").addEventListener("change", e => {
+  whyOther.hidden = !e.target.checked;
+  if (e.target.checked) whyOther.focus();
+});
+
+// ---- Form -------------------------------------------------------------------
+// Field names match the Portuguese page so both sets of sign-ups line up.
+const form = document.getElementById("form");
+const err = document.getElementById("err");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.textContent = "";
+  const fd = new FormData(form);
+  const nome = (fd.get("nome") || "").trim();
+  if (!nome) { err.textContent = "Please enter your name."; document.getElementById("f-name").focus(); return; }
+  const email = (fd.get("email") || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please check your email, for example you@email.com."; document.getElementById("f-email").focus(); return; }
+  if (!document.getElementById("f-consent").checked) { err.textContent = "Please tick the consent box to join the list."; return; }
+
+  const stopped = fd.get("wearable_uso") === "parou";
+  const payload = {
+    nome, email, cidade: (fd.get("cidade") || "").trim(),
+    para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), opcao: fd.get("opcao") || "",
+    cameras_calculadora: cams, kit_preco: kitPrice(), mensal_servico: 19, sem_entrada_mes: loanPrice(),
+    preco_percebido: fd.get("preco_percebido") || "",
+    wearable_uso: fd.get("wearable_uso") || "",
+    wearable_motivos: stopped ? fd.getAll("wearable_motivo").join(",") : "",
+    wearable_outro: stopped && document.getElementById("why-other-cb").checked ? (fd.get("wearable_outro") || "").trim() : "",
+    pagina: "us", moeda: "USD", pais_ip: await window.fgCountry,
+    variante_preco: variant, cliques: clicks.join(","), ...utm, enviado_em: new Date().toISOString()
+  };
+  const btn = document.getElementById("f-submit");
+  btn.disabled = true; btn.textContent = "Sending...";
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "FallGuard US: new signup (" + payload.opcao + ")", from_name: "FallGuard landing (US)", ...payload }) });
+    if (!r.ok) throw new Error("status " + r.status);
+    track("signup", { plan: payload.opcao, variant });
+    document.getElementById("form-body").hidden = true;
+    document.getElementById("done").hidden = false;
+  } catch (ex) {
+    err.textContent = "We couldn't send that right now. Check your connection and try again.";
+    btn.disabled = false; btn.textContent = "Join the waitlist";
+  }
+});
+</script>
+</body></html>
