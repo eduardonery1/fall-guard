@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>FallGuard Brasil</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Câmera que detecta quedas de idosos e liga para a família na hora. Nenhuma imagem sai da casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column, a phone-alert hero, pricing as the centerpiece band, sign-up form last. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --ink: #102624;
+  --muted: #4d625f;
+  --line: #d6e0dc;
+  --brand: #0f5c55;
+  --brand-ink: #ffffff;
+  --alert: #d9472b;
+  --band: #e4ede9;
+  --ok: #1d7a4c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1716; --surface: #142321; --ink: #e6efec; --muted: #9bb0ab;
+  --line: #263b38; --brand: #4fb8a9; --brand-ink: #06201d; --alert: #ff7a5c; --band: #112321; --ok: #5fd39a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --ink: #e6efec; --muted: #9bb0ab;
+  --line: #263b38; --brand: #4fb8a9; --brand-ink: #06201d; --alert: #ff7a5c; --band: #112321; --ok: #5fd39a;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+section { padding-block: 72px; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar */
+.top { padding-block: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+.logo svg { width: 26px; height: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem var(--body); padding: 14px 22px; border-radius: 10px; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink); cursor: pointer; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn.small { padding: 9px 16px; font-size: 0.92rem; }
+
+/* hero */
+.hero { padding-block: 40px 72px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero > div { min-width: 0; display: grid; gap: 22px; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.93rem; }
+.trust span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+
+.phone { justify-self: center; width: min(300px, 100%); background: var(--ink); border-radius: 38px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(16,38,36,.55); }
+.screen { background: linear-gradient(170deg, #1d3a37, #0b1a19); border-radius: 28px; padding: 22px 14px 28px; min-height: 440px; display: flex; flex-direction: column; gap: 10px; color: #e9f2ef; }
+.clock { text-align: center; font-family: var(--display); font-size: 3rem; font-weight: 500; letter-spacing: -0.02em; }
+.date { text-align: center; font-size: 0.82rem; opacity: .7; margin-top: -8px; margin-bottom: 14px; }
+.notif { background: rgba(255,255,255,.12); backdrop-filter: blur(6px); border-radius: 16px; padding: 12px 14px; font-size: 0.85rem; line-height: 1.4; }
+.notif .h { display: flex; justify-content: space-between; font-size: 0.72rem; opacity: .75; margin-bottom: 4px; }
+.notif b { display: block; font-size: 0.92rem; }
+.notif.urgent { background: rgba(217,71,43,.9); color: #fff; animation: pop .6s ease-out both; }
+.notif.call { animation: pop .6s ease-out .9s both; }
+@keyframes pop { from { transform: translateY(8px) scale(.97); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .notif.urgent, .notif.call { animation: none; } .btn { transition: none; } }
+
+/* facts strip */
+.facts { background: var(--band); }
+.facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-block: 40px; }
+.fact b { font-family: var(--display); font-size: 2.2rem; display: block; color: var(--brand); line-height: 1.1; }
+.fact span { color: var(--muted); font-size: 0.95rem; }
+.fact small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 4px; opacity: .8; }
+
+/* how it works */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; counter-reset: s; }
+.step { border-top: 3px solid var(--brand); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.step .n { font-family: var(--mono); font-size: 0.8rem; color: var(--brand); }
+.step p { color: var(--muted); font-size: 0.97rem; }
+.step .t { font-family: var(--mono); font-size: 0.8rem; color: var(--alert); }
+
+/* privacy */
+.privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.privacy > div { min-width: 0; display: grid; gap: 18px; }
+.plist { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.plist li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.plist li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); margin-top: 3px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L6.6 12l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L6.6 12l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.plist b { display: block; }
+.plist span { color: var(--muted); font-size: 0.96rem; }
+.skeleton { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 10px; }
+.skeleton svg { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--band); }
+.skeleton .cap { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* pricing */
+.pricing { background: var(--band); }
+.pricing .wrap { display: grid; gap: 32px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+.plan.featured { border: 2px solid var(--brand); }
+.plan .tag { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
+.price { font-family: var(--display); font-size: 2.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-size: 1rem; font-weight: 500; color: var(--muted); }
+.extra { color: var(--muted); font-size: 0.95rem; }
+.plan ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.97rem; }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.calc label { font-weight: 600; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stepper button { width: 42px; height: 42px; font-size: 1.3rem; border: 0; background: var(--band); color: var(--ink); cursor: pointer; }
+.stepper output { min-width: 48px; text-align: center; font-family: var(--mono); font-size: 1.1rem; }
+.calc .tot { font-variant-numeric: tabular-nums; color: var(--muted); }
+.calc .tot b { color: var(--ink); font-size: 1.1rem; }
+.hw { color: var(--muted); font-size: 0.93rem; }
+
+/* form */
+.signup { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+.signup > div { min-width: 0; display: grid; gap: 16px; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, fieldset legend { font-weight: 600; font-size: 0.93rem; }
+input[type=text], input[type=tel], input[type=email], select { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 0.93rem; background: var(--bg); }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips input:checked + span { color: var(--brand); font-weight: 700; }
+.chips label:has(input:checked) { border-color: var(--brand); }
+.chips label:has(input:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand); }
+.err { color: var(--alert); font-size: 0.88rem; min-height: 1.2em; }
+.done { text-align: center; display: grid; gap: 12px; padding: 24px 8px; }
+.done b { font-family: var(--display); font-size: 1.6rem; }
+
+/* faq */
+.faq { display: grid; gap: 10px; max-width: 760px; margin-top: 28px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin-top: 10px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, .privacy, .signup { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 560px) {
+  .facts .wrap, .steps, .row { grid-template-columns: 1fr; }
+  .top .btn { display: none; }
+  .screen { min-height: 380px; }
+}
+</style>
+
+<header class="wrap top">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--brand)" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2z"/><path fill="var(--bg)" d="M14.2 21.5 9 16.3l2-2 3.2 3.2 6.8-6.8 2 2z"/></svg>
+    FallGuard
+  </div>
+  <a class="btn small" href="#lista">Entrar na lista</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Para quem tem pai ou mãe morando sozinho</span>
+      <h1>Se sua mãe cair, você fica sabendo em segundos.</h1>
+      <p class="lead">Uma câmera pequena no cômodo percebe a queda e liga para a família até alguém atender. Ela não precisa usar pulseira nem colar, e nenhuma imagem sai da casa.</p>
+      <div class="ctas">
+        <a class="btn" href="#lista">Quero ser avisado do lançamento</a>
+        <a class="btn ghost" href="#precos">Ver preços</a>
+      </div>
+      <div class="trust"><span>Nada para usar no corpo</span><span>Vídeo processado dentro da casa</span><span>Avisa por SMS e ligação</span></div>
+    </div>
+    <div class="phone" aria-label="Exemplo de alerta no celular do filho">
+      <div class="screen">
+        <div class="clock">07:42</div>
+        <div class="date">terça-feira, 3 de março</div>
+        <div class="notif urgent">
+          <div class="h"><span>FALLGUARD</span><span>agora</span></div>
+          <b>Queda detectada · Quarto da Dona Lúcia</b>
+          Ela está no chão há 10 segundos. Ligando para você.
+        </div>
+        <div class="notif call">
+          <div class="h"><span>LIGAÇÃO</span><span>agora</span></div>
+          <b>Chamada FallGuard</b>
+          Se você não atender, ligamos para o Marcos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>1 em cada 3</b><span>pessoas com mais de 65 anos sofre uma queda por ano.</span><small>Fonte: Organização Mundial da Saúde</small></div>
+      <div class="fact"><b>Horas no chão</b><span>é o que acontece quando ninguém está por perto para ver a queda.</span></div>
+      <div class="fact"><b>Ninguém usa</b><span>pulseira e colar à noite ou no banho, justamente quando mais caem.</span></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="como">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Da queda ao seu telefone tocando</h2>
+    <div class="steps">
+      <div class="step"><span class="n">Passo 1</span><h3>A câmera observa a postura</h3><p>Um chip dentro da câmera reconhece se a pessoa está de pé, sentada ou deitada no chão.</p></div>
+      <div class="step"><span class="n">Passo 2</span><h3>Percebe a queda</h3><p>Se ela passa de pé para o chão de repente e continua lá, o alerta dispara. Cama e sofá são ignorados.</p><span class="t">≈ 10 segundos</span></div>
+      <div class="step"><span class="n">Passo 3</span><h3>Avisa toda a família</h3><p>Todos recebem SMS, e o sistema liga para cada pessoa na ordem que você escolher.</p></div>
+      <div class="step"><span class="n">Passo 4</span><h3>Só para quando alguém atende</h3><p>Caixa postal não conta. Se ela se levantar, você recebe um aviso de que está tudo bem.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap privacy" id="privacidade">
+    <div>
+      <span class="eyebrow">Privacidade</span>
+      <h2>Uma câmera que não envia vídeo para ninguém</h2>
+      <p class="lead">Sabemos que câmera dentro de casa incomoda. Por isso a análise acontece no próprio aparelho.</p>
+      <ul class="plist">
+        <li><div><b>Nenhuma imagem sai da casa</b><span>O vídeo é analisado ali mesmo e descartado. Só o alerta vai para a internet.</span></div></li>
+        <li><div><b>Vídeo ao vivo só se vocês quiserem</b><span>Ver a câmera pelo celular é opcional e precisa da autorização de quem mora na casa.</span></div></li>
+        <li><div><b>Feito de acordo com a LGPD</b><span>Quem é filmado autoriza, e pode desligar a câmera quando quiser.</span></div></li>
+      </ul>
+    </div>
+    <figure class="skeleton" style="margin:0">
+      <svg viewBox="0 0 320 200" role="img" aria-label="O que a câmera enxerga: só pontos do corpo, sem rosto">
+        <rect x="0" y="0" width="320" height="200" fill="var(--band)"/>
+        <rect x="200" y="120" width="100" height="40" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+        <text x="250" y="145" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="monospace">cama · ignorada</text>
+        <g stroke="var(--alert)" stroke-width="4" stroke-linecap="round" fill="none">
+          <line x1="60" y1="168" x2="110" y2="160"/><line x1="110" y1="160" x2="150" y2="166"/>
+          <line x1="150" y1="166" x2="180" y2="150"/><line x1="150" y1="166" x2="185" y2="176"/>
+          <line x1="85" y1="164" x2="95" y2="140"/><line x1="85" y1="164" x2="70" y2="185"/>
+        </g>
+        <circle cx="48" cy="170" r="10" fill="var(--alert)"/>
+        <g fill="var(--alert)"><circle cx="110" cy="160" r="4"/><circle cx="150" cy="166" r="4"/><circle cx="85" cy="164" r="4"/></g>
+        <rect x="16" y="14" width="150" height="26" rx="6" fill="var(--alert)"/>
+        <text x="91" y="31" text-anchor="middle" font-size="12" fill="#fff" font-family="monospace" font-weight="700">DEITADA NO CHÃO · 00:10</text>
+      </svg>
+      <figcaption class="cap"><span>O que o chip enxerga</span><span>pontos do corpo, sem rosto</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="pricing" id="precos">
+    <div class="wrap">
+      <div style="display:grid;gap:12px">
+        <span class="eyebrow">Preços de lançamento</span>
+        <h2 id="price-title">Você paga pelos cômodos que quiser proteger</h2>
+        <p class="lead" id="price-lead">Comece pelo quarto ou pelo banheiro e adicione outros cômodos depois.</p>
+      </div>
+
+      <!-- Variant A: per room -->
+      <div id="variant-room" hidden>
+        <div class="plans">
+          <div class="plan">
+            <span class="tag">Alerta</span>
+            <h3>Detecção de queda</h3>
+            <div class="price">R$ 49<small>/mês pelo 1º cômodo</small></div>
+            <p class="extra">+ R$ 19/mês por cômodo adicional</p>
+            <ul><li>Alerta por SMS e ligação</li><li>Até 5 contatos da família</li><li>Aviso quando ela se levantar</li><li>Nenhum vídeo sai da casa</li></ul>
+            <button class="btn ghost" type="button" data-plan="room-alerta">Escolher Alerta</button>
+          </div>
+          <div class="plan featured">
+            <span class="tag">Recomendado</span>
+            <h3>Alerta + Vídeo</h3>
+            <div class="price">R$ 79<small>/mês pelo 1º cômodo</small></div>
+            <p class="extra">+ R$ 29/mês por cômodo adicional</p>
+            <ul><li>Tudo do plano Alerta</li><li>Ver a câmera ao vivo pelo celular</li><li>Foto do momento da queda no alerta</li><li>Histórico de 7 dias de alertas</li></ul>
+            <button class="btn" type="button" data-plan="room-video">Escolher Alerta + Vídeo</button>
+          </div>
+        </div>
+        <div class="calc">
+          <label for="rooms-out">Quantos cômodos?</label>
+          <div class="stepper"><button type="button" id="rooms-minus" aria-label="Menos um cômodo">−</button><output id="rooms-out">2</output><button type="button" id="rooms-plus" aria-label="Mais um cômodo">+</button></div>
+          <span class="tot">Alerta: <b id="tot-a">R$ 68</b>/mês</span>
+          <span class="tot">Alerta + Vídeo: <b id="tot-v">R$ 108</b>/mês</span>
+        </div>
+      </div>
+
+      <!-- Variant B: whole home -->
+      <div id="variant-home" hidden>
+        <div class="plans">
+          <div class="plan">
+            <span class="tag">Casa Alerta</span>
+            <h3>Detecção de queda</h3>
+            <div class="price">R$ 99<small>/mês</small></div>
+            <p class="extra">Até 4 cômodos, preço fechado</p>
+            <ul><li>Alerta por SMS e ligação</li><li>Até 5 contatos da família</li><li>Aviso quando ela se levantar</li><li>Nenhum vídeo sai da casa</li></ul>
+            <button class="btn ghost" type="button" data-plan="home-alerta">Escolher Casa Alerta</button>
+          </div>
+          <div class="plan featured">
+            <span class="tag">Recomendado</span>
+            <h3>Casa Alerta + Vídeo</h3>
+            <div class="price">R$ 149<small>/mês</small></div>
+            <p class="extra">Até 4 cômodos, preço fechado</p>
+            <ul><li>Tudo do plano Casa Alerta</li><li>Ver as câmeras ao vivo pelo celular</li><li>Foto do momento da queda no alerta</li><li>Histórico de 7 dias de alertas</li></ul>
+            <button class="btn" type="button" data-plan="home-video">Escolher Casa Alerta + Vídeo</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hw">Câmera: R$ 299 cada, ou grátis no plano anual. Instalação simples: é só ligar na tomada e conectar ao Wi-Fi.</p>
+    </div>
+  </section>
+
+  <section class="wrap signup" id="lista">
+    <div>
+      <span class="eyebrow">Lista de espera</span>
+      <h2>Seja dos primeiros a receber</h2>
+      <p class="lead">Estamos montando as primeiras unidades. Quem entra na lista agora garante o preço de lançamento e um mês grátis.</p>
+      <p style="color:var(--muted)">Não cobramos nada agora. Vamos chamar você no WhatsApp quando abrir a venda na sua cidade.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div id="form-body" style="display:grid;gap:16px">
+        <div class="row">
+          <div class="field"><label for="f-name">Seu nome</label><input type="text" id="f-name" name="nome" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">WhatsApp</label><input type="tel" id="f-phone" name="whatsapp" autocomplete="tel" placeholder="(11) 91234-5678" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-email">E-mail (opcional)</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
+          <div class="field"><label for="f-city">Cidade</label><input type="text" id="f-city" name="cidade" autocomplete="address-level2"></div>
+        </div>
+        <fieldset>
+          <legend>Para quem seria?</legend>
+          <div class="chips">
+            <label><input type="radio" name="para_quem" value="mae_pai" id="pq-1"><span>Minha mãe ou pai</span></label>
+            <label><input type="radio" name="para_quem" value="avos" id="pq-2"><span>Meus avós</span></label>
+            <label><input type="radio" name="para_quem" value="eu" id="pq-3"><span>Para mim</span></label>
+            <label><input type="radio" name="para_quem" value="clinica" id="pq-4"><span>Casa de repouso ou clínica</span></label>
+            <label><input type="radio" name="para_quem" value="crianca" id="pq-5"><span>Criança pequena</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="f-rooms">Quantos cômodos?</label>
+            <select id="f-rooms" name="comodos"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5+">5 ou mais</option></select></div>
+          <div class="field"><label for="f-plan">Plano de interesse</label>
+            <select id="f-plan" name="plano"></select></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consentimento"><span>Aceito receber contato da FallGuard pelo WhatsApp sobre o lançamento. Meus dados não serão compartilhados (LGPD).</span></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit" id="f-submit">Entrar na lista de espera</button>
+      </div>
+      <div class="done" id="done" hidden>
+        <b>Pronto, você está na lista.</b>
+        <p style="color:var(--muted)">Vamos chamar você no WhatsApp quando abrir a venda na sua cidade.</p>
+        <p class="hw" id="done-note"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap" id="perguntas">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2>O que as famílias perguntam</h2>
+    <div class="faq">
+      <details><summary>Dá para colocar no banheiro?</summary><p>Sim. É onde mais acontecem quedas. Como o vídeo não sai do aparelho, ninguém vê imagens do banheiro. Só chega o alerta.</p></details>
+      <details><summary>E se ela só deitar no sofá ou na cama?</summary><p>Na instalação você marca a cama e o sofá. Deitar ali nunca dispara alerta.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Precisa de Wi-Fi para enviar o alerta. A detecção funciona no aparelho mesmo se a internet oscilar.</p></details>
+      <details><summary>Quem recebe o alerta?</summary><p>Até 5 pessoas da família. Todos recebem SMS, e o sistema liga para cada um na ordem que vocês definirem até alguém atender.</p></details>
+      <details><summary>Tenho que assinar contrato?</summary><p>Não. O plano mensal pode ser cancelado quando quiser. No plano anual a câmera sai de graça.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FallGuard · Brasil</span><span>Pré-lançamento. Preços sujeitos a confirmação.</span></div></footer>
+
+<script>
+// ---- Configuration ---------------------------------------------------------
+// Option 1: paste a Web3Forms access key (free at web3forms.com; sign-ups arrive by email).
+// Option 2: paste any endpoint that accepts JSON POSTs (e.g. Formspree: https://formspree.io/f/xxxx).
+// Both empty = test mode: submissions stay in this browser only.
+const WEB3FORMS_KEY = "";
+const FORM_ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "";
+
+// ---- Pricing variant (A/B) -------------------------------------------------
+// Force a variant with #comodo or #casa in the URL; otherwise a random one is kept per visitor.
+const PLANS = {
+  room: [["room-alerta", "Alerta (R$ 49 + R$ 19 por cômodo extra)"], ["room-video", "Alerta + Vídeo (R$ 79 + R$ 29 por cômodo extra)"], ["indeciso", "Ainda não sei"]],
+  home: [["home-alerta", "Casa Alerta (R$ 99/mês)"], ["home-video", "Casa Alerta + Vídeo (R$ 149/mês)"], ["indeciso", "Ainda não sei"]]
+};
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+function pickVariant() {
+  const h = location.hash.replace("#", "");
+  if (h === "comodo") return "room";
+  if (h === "casa") return "home";
+  let v = store.get("fg_variant");
+  if (v !== "room" && v !== "home") { v = Math.random() < 0.5 ? "room" : "home"; store.set("fg_variant", v); }
+  return v;
+}
+const variant = pickVariant();
+document.getElementById("variant-" + variant).hidden = false;
+if (variant === "home") {
+  document.getElementById("price-title").textContent = "Um preço fechado para a casa toda";
+  document.getElementById("price-lead").textContent = "Quarto, banheiro, sala e cozinha cobertos por uma mensalidade só.";
+}
+const planSel = document.getElementById("f-plan");
+for (const [val, label] of PLANS[variant]) { const o = document.createElement("option"); o.value = val; o.textContent = label; planSel.appendChild(o); }
+planSel.value = PLANS[variant][1][0];
+
+// Campaign tags (utm_*) from the URL, if the hosting keeps the query string.
+const utm = {};
+try { new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith("utm_")) utm[k] = v.slice(0, 100); }); } catch (e) {}
+
+// Lightweight event log sent with the sign-up (which plan buttons were clicked).
+const clicks = [];
+function track(name, data) {
+  clicks.push(name);
+  try { if (window.fbq) fbq("trackCustom", name, data); } catch (e) {}
+  try { if (window.gtag) gtag("event", name, data); } catch (e) {}
+}
+track("view_pricing_variant", { variant });
+
+// ---- Room calculator (variant A) ------------------------------------------
+let rooms = 2;
+const brl = n => "R$ " + n.toLocaleString("pt-BR");
+function renderRooms() {
+  document.getElementById("rooms-out").textContent = rooms;
+  document.getElementById("tot-a").textContent = brl(49 + 19 * (rooms - 1));
+  document.getElementById("tot-v").textContent = brl(79 + 29 * (rooms - 1));
+}
+document.getElementById("rooms-minus").addEventListener("click", () => { rooms = Math.max(1, rooms - 1); renderRooms(); });
+document.getElementById("rooms-plus").addEventListener("click", () => { rooms = Math.min(8, rooms + 1); renderRooms(); });
+renderRooms();
+
+// ---- Plan buttons -> form ---------------------------------------------------
+document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+  planSel.value = b.dataset.plan;
+  if (variant === "room") document.getElementById("f-rooms").value = rooms >= 5 ? "5+" : String(rooms);
+  track("click_plan", { plan: b.dataset.plan, variant });
+  document.getElementById("lista").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 500);
+}));
+
+// ---- Form -------------------------------------------------------------------
+const form = document.getElementById("form");
+const err = document.getElementById("err");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.textContent = "";
+  const fd = new FormData(form);
+  const nome = (fd.get("nome") || "").trim();
+  const phoneDigits = (fd.get("whatsapp") || "").replace(/\D/g, "");
+  if (!nome) { err.textContent = "Escreva seu nome."; document.getElementById("f-name").focus(); return; }
+  if (phoneDigits.length < 10 || phoneDigits.length > 13) { err.textContent = "Confira o WhatsApp com DDD, por exemplo (11) 91234-5678."; document.getElementById("f-phone").focus(); return; }
+  if (!document.getElementById("f-consent").checked) { err.textContent = "Marque a autorização de contato para entrar na lista."; return; }
+
+  const payload = {
+    nome, whatsapp: phoneDigits, email: (fd.get("email") || "").trim(), cidade: (fd.get("cidade") || "").trim(),
+    para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), plano: fd.get("plano"),
+    variante_preco: variant, cliques: clicks.join(","), ...utm, enviado_em: new Date().toISOString()
+  };
+  const btn = document.getElementById("f-submit");
+  btn.disabled = true; btn.textContent = "Enviando...";
+  let note = "";
+  try {
+    if (FORM_ENDPOINT) {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(WEB3FORMS_KEY ? { access_key: WEB3FORMS_KEY, subject: "FallGuard: nova inscrição (" + variant + ")", from_name: "FallGuard landing", ...payload } : payload) });
+      if (!r.ok) throw new Error("status " + r.status);
+    } else {
+      const list = JSON.parse(store.get("fg_test_signups") || "[]"); list.push(payload); store.set("fg_test_signups", JSON.stringify(list));
+      note = "Modo de teste: nenhum dado foi enviado. Configure FORM_ENDPOINT para coletar inscrições.";
+    }
+    track("signup", { plan: payload.plano, variant });
+    document.getElementById("form-body").hidden = true;
+    document.getElementById("done").hidden = false;
+    document.getElementById("done-note").textContent = note;
+  } catch (ex) {
+    err.textContent = "Não conseguimos enviar agora. Verifique sua conexão e tente de novo.";
+    btn.disabled = false; btn.textContent = "Entrar na lista de espera";
+  }
+});
+</script>
+
+</body>
+</html>
