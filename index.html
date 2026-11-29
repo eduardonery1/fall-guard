@@ -126,6 +126,10 @@ a { color: var(--brand); }
 .extra { color: var(--muted); font-size: 0.95rem; }
 .plan ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.97rem; }
 .calc-top { background: var(--surface); border: 1px solid var(--line); justify-self: center; justify-content: center; width: min(560px, 100%); }
+.plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; width: 100%; justify-self: center; }
+.plan .cash { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; margin-top: -6px; }
+.plan .cash b { color: var(--ink); }
+.price small:first-child { font-size: 1.1rem; }
 .plans.one { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .pricing .wrap > div:first-child { justify-items: center; text-align: center; }
 .pricing .lead { margin-inline: auto; }
@@ -173,7 +177,7 @@ footer .sel { user-select: all; color: var(--ink); }
 @media (max-width: 860px) {
   .hero, .privacy, .signup { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
-  .plans { grid-template-columns: 1fr; }
+  .plans, .plans.two { grid-template-columns: 1fr; }
   section { padding-block: 52px; }
 }
 @media (max-width: 560px) {
@@ -272,8 +276,8 @@ footer .sel { user-select: all; color: var(--ink); }
     <div class="wrap">
       <div style="display:grid;gap:12px">
         <span class="eyebrow">Preços de lançamento</span>
-        <h2 id="price-title">Compre o kit e pague só o serviço</h2>
-        <p class="lead" id="price-lead">Você compra a central e as câmeras uma vez e paga uma mensalidade baixa pelos alertas.</p>
+        <h2 id="price-title">Escolha como prefere pagar</h2>
+        <p class="lead" id="price-lead">Compre o kit e pague uma mensalidade baixa, ou comece sem entrada com o equipamento emprestado.</p>
       </div>
 
       <div class="calc calc-top">
@@ -282,35 +286,27 @@ footer .sel { user-select: all; color: var(--ink); }
         <span class="tot">Uma por cômodo. A central atende até 4.</span>
       </div>
 
-      <!-- Variant A: buy the kit, low monthly fee -->
-      <div id="variant-kit" hidden>
-        <div class="plans one">
-          <div class="plan featured">
-            <span class="tag">Compre o kit</span>
-            <h3>Central + <span class="cams-n">2</span> <span class="cams-w">câmeras</span></h3>
-            <div class="price"><span id="kit-total">R$ 1.790</span><small> no Pix</small></div>
-            <p class="extra">ou 12x de <b id="kit-inst">R$ 166</b> no cartão. Depois, <b>R$ 39/mês</b> pelo serviço.</p>
-            <ul><li>O equipamento é seu</li><li>Alerta por SMS e ligação até alguém atender</li><li>Até 5 contatos da família</li><li>O vídeo nunca sai da casa</li><li>Cancele a mensalidade quando quiser</li></ul>
-            <button class="btn" type="button" data-plan="kit">Quero esse plano</button>
-          </div>
+      <div class="plans two">
+        <div class="plan featured">
+          <span class="tag">Compre o kit</span>
+          <h3>Central + <span class="cams-n">2</span> <span class="cams-w">câmeras</span>, suas</h3>
+          <div class="price"><small>12x de </small><span id="kit-inst">R$ 166</span></div>
+          <p class="cash">ou <b id="kit-pix">R$ 1.892</b> à vista no Pix (5% de desconto)</p>
+          <p class="extra">Depois, <b>R$ 39/mês</b> pelo serviço.</p>
+          <ul><li>O equipamento é seu</li><li>Alerta por SMS e ligação até alguém atender</li><li>Até 5 contatos da família</li><li>O vídeo nunca sai da casa</li><li>Cancele a mensalidade quando quiser</li></ul>
+          <button class="btn" type="button" data-plan="kit">Quero comprar o kit</button>
         </div>
-        <p class="hw">Central R$ 1.390 + R$ 200 por câmera. Entrega com tudo configurado.</p>
-      </div>
-
-      <!-- Variant B: no upfront cost, equipment on loan -->
-      <div id="variant-loan" hidden>
-        <div class="plans one">
-          <div class="plan featured">
-            <span class="tag">Sem entrada</span>
-            <h3>Central + <span class="cams-n">2</span> <span class="cams-w">câmeras</span>, emprestadas</h3>
-            <div class="price"><span id="loan-total">R$ 149</span><small>/mês</small></div>
-            <p class="extra">R$ 0 de entrada. Contrato de 12 meses.</p>
-            <ul><li>Equipamento incluso, em comodato</li><li>Alerta por SMS e ligação até alguém atender</li><li>Até 5 contatos da família</li><li>O vídeo nunca sai da casa</li><li>Troca grátis se o equipamento falhar</li></ul>
-            <button class="btn" type="button" data-plan="loan">Quero esse plano</button>
-          </div>
+        <div class="plan">
+          <span class="tag">Sem entrada</span>
+          <h3>Central + <span class="cams-n">2</span> <span class="cams-w">câmeras</span>, emprestadas</h3>
+          <div class="price"><span id="loan-total">R$ 149</span><small>/mês</small></div>
+          <p class="cash">R$ 0 de entrada. Contrato de 12 meses.</p>
+          <p class="extra">Equipamento e serviço numa mensalidade só.</p>
+          <ul><li>Equipamento emprestado, em comodato</li><li>Alerta por SMS e ligação até alguém atender</li><li>Até 5 contatos da família</li><li>O vídeo nunca sai da casa</li><li>Troca grátis se o equipamento falhar</li></ul>
+          <button class="btn ghost" type="button" data-plan="loan">Quero sem entrada</button>
         </div>
-        <p class="hw">R$ 129/mês com 1 câmera + R$ 20/mês por câmera adicional. Entrega com tudo configurado.</p>
       </div>
+      <p class="hw">Entregamos tudo configurado. Kit: central + R$ 200 por câmera. Sem entrada: R$ 129/mês com 1 câmera + R$ 20/mês por câmera adicional.</p>
     </div>
   </section>
 
@@ -345,6 +341,10 @@ footer .sel { user-select: all; color: var(--ink); }
         <div class="row">
           <div class="field"><label for="f-rooms">Quantas câmeras?</label>
             <select id="f-rooms" name="comodos"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5+">5 ou mais</option><option value="nao_sei">Não sei ainda</option></select></div>
+          <div class="field"><label for="f-option">Qual opção prefere?</label>
+            <select id="f-option" name="opcao"><option value="kit">Comprar o kit</option><option value="sem_entrada">Sem entrada, equipamento emprestado</option><option value="nao_sei" selected>Ainda não sei</option></select></div>
+        </div>
+        <div class="row">
           <div class="field"><label for="f-price">O que achou do preço?</label>
             <select id="f-price" name="preco_percebido">
               <option value="">Escolha uma opção</option>
@@ -391,26 +391,8 @@ footer .sel { user-select: all; color: var(--ink); }
 const WEB3FORMS_KEY = "7b8a2094-3bab-4057-8e69-77118ef9ebd4";
 const FORM_ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "";
 
-// ---- Pricing variant (A/B) -------------------------------------------------
-// Force a variant with #kit or #sementrada in the URL; otherwise a random one is kept per visitor.
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-function pickVariant() {
-  const h = location.hash.replace("#", "");
-  if (h === "kit") return "kit";
-  if (h === "sementrada") return "loan";
-  let v = store.get("fg_variant2");
-  if (v !== "kit" && v !== "loan") { v = Math.random() < 0.5 ? "kit" : "loan"; store.set("fg_variant2", v); }
-  return v;
-}
-const variant = pickVariant();
-document.getElementById("variant-" + variant).hidden = false;
-if (variant === "loan") {
-  document.getElementById("price-title").textContent = "Comece sem pagar nada de entrada";
-  document.getElementById("price-lead").textContent = "A central e as câmeras vêm emprestadas. Você paga só a mensalidade.";
-}
+// Both offers are shown side by side; which one people pick is the measurement.
+const variant = "lado_a_lado";
 
 // Campaign tags (utm_*) from the URL, if the hosting keeps the query string.
 const utm = {};
@@ -426,7 +408,8 @@ function track(name, data) {
 track("view_pricing_variant", { variant });
 
 // ---- Camera calculator --------------------------------------------------------
-// Kit: central R$ 1.390 + R$ 200 per camera, 12x card price with ~11% added. Loan: R$ 129 + R$ 20 per extra camera.
+// Kit: base central R$ 1.390 + R$ 200 per camera; card price adds ~11% for fees, shown as 12x; Pix = card total - 5%.
+// Loan: R$ 129/month + R$ 20 per extra camera.
 let cams = 2;
 const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
 function renderCams() {
@@ -434,8 +417,9 @@ function renderCams() {
   document.querySelectorAll(".cams-n").forEach(el => { el.textContent = cams; });
   document.querySelectorAll(".cams-w").forEach(el => { el.textContent = cams === 1 ? "câmera" : "câmeras"; });
   const kit = 1390 + 200 * cams;
-  document.getElementById("kit-total").textContent = brl(kit);
-  document.getElementById("kit-inst").textContent = brl(Math.ceil(kit * 1.11 / 12));
+  const inst = Math.ceil(kit * 1.11 / 12);
+  document.getElementById("kit-inst").textContent = brl(inst);
+  document.getElementById("kit-pix").textContent = brl(inst * 12 * 0.95);
   document.getElementById("loan-total").textContent = brl(129 + 20 * (cams - 1));
 }
 document.getElementById("cams-minus").addEventListener("click", () => { cams = Math.max(1, cams - 1); renderCams(); });
@@ -445,6 +429,7 @@ renderCams();
 // ---- Plan buttons -> form ---------------------------------------------------
 document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
   document.getElementById("f-rooms").value = String(cams);
+  document.getElementById("f-option").value = b.dataset.plan === "kit" ? "kit" : "sem_entrada";
   track("click_plan", { plan: b.dataset.plan, variant });
   document.getElementById("lista").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 500);
@@ -467,7 +452,7 @@ form.addEventListener("submit", async e => {
 
   const payload = {
     nome, email, whatsapp: phoneDigits, cidade: (fd.get("cidade") || "").trim(),
-    para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), plano: variant === "kit" ? "kit_" + (1390 + 200 * cams) + "_mais_39mes" : "sem_entrada_" + (129 + 20 * (cams - 1)) + "mes_12m", cameras_calculadora: cams, preco_percebido: fd.get("preco_percebido") || "",
+    para_quem: fd.get("para_quem") || "", comodos: fd.get("comodos"), opcao: fd.get("opcao") || "", cameras_calculadora: cams, kit_12x: Math.ceil((1390 + 200 * cams) * 1.11 / 12), sem_entrada_mes: 129 + 20 * (cams - 1), preco_percebido: fd.get("preco_percebido") || "",
     variante_preco: variant, cliques: clicks.join(","), ...utm, enviado_em: new Date().toISOString()
   };
   const btn = document.getElementById("f-submit");
@@ -475,13 +460,13 @@ form.addEventListener("submit", async e => {
   let note = "";
   try {
     if (FORM_ENDPOINT) {
-      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(WEB3FORMS_KEY ? { access_key: WEB3FORMS_KEY, subject: "FallGuard: nova inscrição (" + variant + ")", from_name: "FallGuard landing", ...payload } : payload) });
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(WEB3FORMS_KEY ? { access_key: WEB3FORMS_KEY, subject: "FallGuard: nova inscrição (" + payload.opcao + ")", from_name: "FallGuard landing", ...payload } : payload) });
       if (!r.ok) throw new Error("status " + r.status);
     } else {
       const list = JSON.parse(store.get("fg_test_signups") || "[]"); list.push(payload); store.set("fg_test_signups", JSON.stringify(list));
       note = "Modo de teste: nenhum dado foi enviado. Configure FORM_ENDPOINT para coletar inscrições.";
     }
-    track("signup", { plan: payload.plano, variant });
+    track("signup", { plan: payload.opcao, variant });
     document.getElementById("form-body").hidden = true;
     document.getElementById("done").hidden = false;
     document.getElementById("done-note").textContent = note;
